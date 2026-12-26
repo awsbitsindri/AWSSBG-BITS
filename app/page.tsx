@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Navigation from "./components/Navigation";
 
 const CELL_SIZE = 60;
 
@@ -31,6 +32,7 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export default function Home() {
   const [activeCell, setActiveCell] = useState<Cell>(null);
+  const [introDone, setIntroDone] = useState(false);
   const screenRef = useRef<HTMLElement>(null);
   const tokenRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -193,6 +195,7 @@ export default function Home() {
           renderTokens();
           phase = "settled";
           rafId = 0;
+          setIntroDone(true);
           return;
         }
       }
@@ -262,6 +265,7 @@ export default function Home() {
         }
         phase = "settled";
         renderTokens();
+        setIntroDone(true);
         return;
       }
 
@@ -299,45 +303,50 @@ export default function Home() {
   }, []);
 
   return (
-    <main
-      ref={screenRef}
-      className="relative min-h-screen w-full overflow-hidden bg-black [background-image:linear-gradient(to_right,#ffffff0f_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0f_1px,transparent_1px)] [background-size:60px_60px]"
-      onPointerMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        const col = Math.floor((event.clientX - rect.left) / CELL_SIZE);
-        const row = Math.floor((event.clientY - rect.top) / CELL_SIZE);
+    <>
+      {introDone && <Navigation />}
+      <main
+        id="top"
+        ref={screenRef}
+        className="relative min-h-screen w-full overflow-hidden bg-black [background-image:linear-gradient(to_right,#ffffff0f_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0f_1px,transparent_1px)] [background-size:60px_60px]"
+        onPointerMove={(event) => {
+          if (!introDone) return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          const col = Math.floor((event.clientX - rect.left) / CELL_SIZE);
+          const row = Math.floor((event.clientY - rect.top) / CELL_SIZE);
 
-        setActiveCell((prev) =>
-          prev && prev.row === row && prev.col === col ? prev : { row, col },
-        );
-      }}
-      onPointerLeave={() => setActiveCell(null)}
-    >
-      {activeCell && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-0 border border-purple-300/80 shadow-[0_0_28px_rgba(168,85,247,0.8)]"
-          style={{
-            left: activeCell.col * CELL_SIZE,
-            top: activeCell.row * CELL_SIZE,
-            width: CELL_SIZE,
-            height: CELL_SIZE,
-            backgroundColor: "#a976d9",
-          }}
-        />
-      )}
+          setActiveCell((prev) =>
+            prev && prev.row === row && prev.col === col ? prev : { row, col },
+          );
+        }}
+        onPointerLeave={() => setActiveCell(null)}
+      >
+        {introDone && activeCell && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute z-0 border border-purple-300/80 shadow-[0_0_28px_rgba(168,85,247,0.8)]"
+            style={{
+              left: activeCell.col * CELL_SIZE,
+              top: activeCell.row * CELL_SIZE,
+              width: CELL_SIZE,
+              height: CELL_SIZE,
+              backgroundColor: "#a976d9",
+            }}
+          />
+        )}
 
-      {TOKENS.map((token, index) => (
-        <div
-          key={token.key}
-          ref={(el) => {
-            tokenRefs.current[index] = el;
-          }}
-          className="pointer-events-none absolute left-0 top-1/2 z-10 select-none whitespace-nowrap font-sans text-[clamp(2.75rem,8vw,7rem)] font-black uppercase leading-none tracking-[-0.07em] text-purple-400 opacity-0 will-change-transform [text-shadow:0_0_32px_rgba(168,85,247,0.65)]"
-        >
-          {token.label}
-        </div>
-      ))}
-    </main>
+        {TOKENS.map((token, index) => (
+          <div
+            key={token.key}
+            ref={(el) => {
+              tokenRefs.current[index] = el;
+            }}
+            className="pointer-events-none absolute left-0 top-1/2 z-10 select-none whitespace-nowrap font-sans text-[clamp(2.75rem,8vw,7rem)] font-black uppercase leading-none tracking-[-0.07em] text-purple-400 opacity-0 will-change-transform [text-shadow:0_0_32px_rgba(168,85,247,0.65)]"
+          >
+            {token.label}
+          </div>
+        ))}
+      </main>
+    </>
   );
 }
