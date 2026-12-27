@@ -509,12 +509,12 @@ export default function AboutPage() {
               </h2>
             </div>
             <a
-              href="https://builder.aws.com/"
+              href="https://www.meetup.com/aws-sbg-at-birsa-institute-of-technology-sindri/"
               target="_blank"
               rel="noreferrer"
               className="btn-light shrink-0"
             >
-              Join on AWS Builder Center
+              Join our Meetup group
               <ArrowUpRight />
             </a>
           </div>

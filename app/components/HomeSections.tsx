@@ -572,53 +572,71 @@ export default function HomeSections() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
-            {CONTACT_CHANNELS.map((channel) => (
-              <article
-                key={channel.label}
-                className="group flex flex-col bg-paper p-6 transition-colors hover:bg-white sm:p-8"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="label-tag">{channel.label}</span>
-                  <span
-                    className="h-2.5 w-10"
-                    style={{ backgroundColor: channel.color }}
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="mt-8 flex items-center gap-4">
-                  <GlyphTile
-                    color={channel.color}
-                    glyph={channel.glyph}
-                    size="sm"
-                    className="transition-transform duration-200 group-hover:-rotate-3"
-                  />
-                  <h3 className="font-mono text-xl font-semibold tracking-[-0.035em]">
-                    {channel.label}
-                  </h3>
-                </div>
-                <p className="mt-4 flex-1 text-sm leading-6 text-muted">
-                  {channel.description}
-                </p>
-                <div className="mt-6 border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.14em]">
-                  {channel.value && channel.href ? (
-                    <a
-                      href={channel.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="link-arrow"
-                    >
-                      {channel.value}
-                      <ArrowUpRight />
-                    </a>
-                  ) : (
-                    <span className="text-muted">
+          <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
+            {CONTACT_CHANNELS.map((channel) => {
+              const content = (
+                <>
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <GlyphTile
+                        color={channel.color}
+                        glyph={channel.glyph}
+                        size="sm"
+                        className="transition-transform duration-200 group-hover:-rotate-3"
+                      />
+                      <h3 className="font-mono text-xl font-semibold tracking-[-0.035em]">
+                        {channel.label}
+                      </h3>
+                    </div>
+                    <span
+                      className="h-2.5 w-10 shrink-0"
+                      style={{ backgroundColor: channel.color }}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p className="mt-4 flex-1 text-sm leading-6 text-muted">
+                    {channel.description}
+                  </p>
+                  <div className="mt-6 border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.14em]">
+                    <span className="block break-words text-muted">
                       {channel.value ?? "Details coming soon"}
                     </span>
-                  )}
-                </div>
-              </article>
-            ))}
+                  </div>
+                </>
+              );
+
+              if (!channel.href) {
+                return (
+                  <article
+                    key={channel.label}
+                    className="flex flex-col bg-paper p-6 sm:p-8"
+                  >
+                    {content}
+                  </article>
+                );
+              }
+
+              return (
+                <a
+                  key={channel.label}
+                  href={channel.href}
+                  target={
+                    channel.href.startsWith("mailto:") ? undefined : "_blank"
+                  }
+                  rel={
+                    channel.href.startsWith("mailto:") ? undefined : "noreferrer"
+                  }
+                  aria-label={`${channel.label}: ${channel.value ?? channel.label} (opens ${
+                    channel.href.startsWith("mailto:")
+                      ? "email client"
+                      : "in a new tab"
+                  })`}
+                  className="group flex flex-col bg-paper p-6 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0578ff] sm:p-8"
+                >
+                  {content}
+                </a>
+              );
+            })}
           </div>
 
           <p className="mt-6 text-sm text-muted">
@@ -654,23 +672,28 @@ export default function HomeSections() {
               <span className="text-[#6ee750]">real?</span>
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/65">
-              Start with a free AWS Builder Center account, then bring your
-              curiosity to AWSSBG BITS. Whether you want to learn cloud, ship a
+              Join our Meetup group to RSVP for upcoming events and meet fellow
+              builders at BIT Sindri. Whether you want to learn cloud, ship a
               project, or lead a domain, there is a spot for you.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="https://builder.aws.com/"
+                href={MEETUP_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-light"
               >
-                Join on AWS Builder Center
+                Join our Meetup group
                 <ArrowUpRight />
               </a>
-              <a href="#domain" className="btn-ghost-light">
-                See the nine domains
-                <span aria-hidden="true">↑</span>
+              <a
+                href="https://builder.aws.com/"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-ghost-light"
+              >
+                AWS Builder Center
+                <ArrowUpRight />
               </a>
             </div>
             <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">

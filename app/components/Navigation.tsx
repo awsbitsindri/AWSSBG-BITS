@@ -14,7 +14,8 @@ const NAV_LINKS = [
   { label: "Contact Us", href: "/#contact" },
 ] as const;
 
-const JOIN_HREF = "/#join-community";
+const JOIN_HREF =
+  "/#join-community";
 
 export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -59,8 +60,9 @@ export default function Navigation() {
               );
             })}
           </ul>
-          <Link
+          <a
             href={JOIN_HREF}
+            rel="noreferrer"
             className="inline-flex h-10 items-center justify-center gap-2 bg-squid px-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0578ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           >
             Join Community
@@ -75,7 +77,7 @@ export default function Navigation() {
             >
               <path d="M4 12 12 4M5.5 4H12v6.5" />
             </svg>
-          </Link>
+          </a>
         </div>
 
         <button
@@ -122,13 +124,15 @@ export default function Navigation() {
               </li>
             ))}
           </ul>
-          <Link
+          <a
             href={JOIN_HREF}
+            target="_blank"
+            rel="noreferrer"
             onClick={() => setMenuOpen(false)}
             className="mt-4 flex h-11 w-full items-center justify-center bg-squid font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0578ff]"
           >
             Join Community
-          </Link>
+          </a>
         </div>
       )}
     </header>
