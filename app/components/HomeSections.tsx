@@ -4,6 +4,7 @@ import { BRAND, GlyphTile, Mosaic, type GlyphName } from "./PixelArt";
 import { CONTACT_CHANNELS } from "./contact";
 import { DOMAINS } from "./domains";
 import { EVENTS, MEETUP_URL, TOTAL_ATTENDEES } from "./events";
+import TeamCard from "./TeamCard";
 import { TEAM_MEMBERS } from "./team";
 
 const LOOP_STEPS: {
@@ -85,7 +86,7 @@ function ArrowUpRight({ className = "h-3.5 w-3.5" }: { className?: string }) {
 
 export default function HomeSections() {
   return (
-    <div className="relative bg-paper text-ink">
+    <div className="relative text-ink">
       {/* 01 — Who we are */}
       <section id="about" className="scroll-mt-16 border-t border-line">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
@@ -122,7 +123,7 @@ export default function HomeSections() {
               </div>
             </div>
 
-            <div className="relative overflow-hidden border border-line bg-white">
+            <div className="relative overflow-hidden border border-line bg-surface">
               <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-6">
                 <span className="label-tag">The builder loop</span>
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
@@ -154,7 +155,7 @@ export default function HomeSections() {
                   </li>
                 ))}
               </ol>
-              <div className="flex items-center justify-between gap-4 border-t border-line bg-paper px-5 py-5 sm:px-6">
+              <div className="flex items-center justify-between gap-4 border-t border-line bg-surface-2 px-5 py-5 sm:px-6">
                 <div className="flex flex-wrap gap-2" aria-hidden="true">
                   {[
                     BRAND.orange,
@@ -178,7 +179,7 @@ export default function HomeSections() {
       </section>
 
       {/* 02 — Events */}
-      <section id="events" className="scroll-mt-16 border-t border-line bg-white">
+      <section id="events" className="scroll-mt-16 border-t border-line">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
@@ -234,7 +235,7 @@ export default function HomeSections() {
             {EVENTS.map((event) => (
               <article
                 key={event.title}
-                className="group flex flex-col border border-line bg-paper transition-colors hover:border-squid hover:bg-white"
+                className="group flex flex-col border border-line bg-surface transition-colors hover:border-ink hover:bg-surface-2"
               >
                 <div className="relative aspect-video overflow-hidden border-b border-line bg-line">
                   <Image
@@ -341,8 +342,8 @@ export default function HomeSections() {
                   key={domain.role}
                   className={`group relative flex flex-col border p-6 transition duration-200 hover:-translate-y-1 ${
                     featured
-                      ? "border-squid bg-squid text-white"
-                      : "border-line bg-white text-ink hover:border-squid"
+                      ? "border-white/25 bg-squid text-white"
+                      : "border-line bg-surface text-ink hover:border-ink"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -417,7 +418,7 @@ export default function HomeSections() {
       </section>
 
       {/* 04 — Team */}
-      <section id="team" className="scroll-mt-16 border-t border-line bg-white">
+      <section id="team" className="scroll-mt-16 border-t border-line">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
@@ -444,47 +445,7 @@ export default function HomeSections() {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TEAM_MEMBERS.map((member, index) => (
-              <article
-                key={member.role}
-                className="group flex flex-col border border-line bg-paper p-5 transition-colors hover:border-squid hover:bg-white"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <GlyphTile
-                    color={member.color}
-                    glyph={member.glyph}
-                    className="transition-transform duration-200 group-hover:-rotate-3"
-                  />
-                  <div className="text-right font-mono">
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-                      Core team
-                    </span>
-                    <span className="text-3xl font-semibold leading-none tracking-[-0.05em]">
-                      0{index + 1}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  {member.role}
-                </p>
-                <h3 className="mt-1.5 font-mono text-xl font-semibold leading-tight tracking-[-0.035em]">
-                  {member.name}
-                </h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted">
-                  {member.responsibility}
-                </p>
-
-                <div className="mt-auto pt-5">
-                  <div className="flex items-center justify-between gap-3 border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                    <span>AWSSBG BITS</span>
-                    <span
-                      className="h-2.5 w-10"
-                      style={{ backgroundColor: member.color }}
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-              </article>
+              <TeamCard key={member.name} member={member} index={index} />
             ))}
           </div>
 
@@ -499,7 +460,7 @@ export default function HomeSections() {
       </section>
 
       {/* 05 — FAQ */}
-      <section id="faq" className="scroll-mt-16 border-t border-line bg-paper">
+      <section id="faq" className="scroll-mt-16 border-t border-line">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div>
@@ -523,7 +484,7 @@ export default function HomeSections() {
               {FAQS.map((faq, index) => (
                 <details
                   key={faq.question}
-                  className="group border border-line bg-paper transition-colors open:bg-white"
+                  className="group border border-line bg-surface transition-colors open:bg-surface-2"
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 font-mono text-base font-semibold tracking-[-0.02em] marker:content-none sm:px-6 sm:text-lg [&::-webkit-details-marker]:hidden">
                     <span className="flex items-baseline gap-3">
@@ -552,7 +513,7 @@ export default function HomeSections() {
       </section>
 
       {/* 06 — Contact */}
-      <section id="contact" className="scroll-mt-16 border-t border-line bg-white">
+      <section id="contact" className="scroll-mt-16 border-t border-line">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
@@ -609,7 +570,7 @@ export default function HomeSections() {
                 return (
                   <article
                     key={channel.label}
-                    className="flex flex-col bg-paper p-6 sm:p-8"
+                    className="flex flex-col bg-surface p-6 sm:p-8"
                   >
                     {content}
                   </article>
@@ -631,7 +592,7 @@ export default function HomeSections() {
                       ? "email client"
                       : "in a new tab"
                   })`}
-                  className="group flex flex-col bg-paper p-6 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0578ff] sm:p-8"
+                  className="group flex flex-col bg-surface p-6 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0578ff] sm:p-8"
                 >
                   {content}
                 </a>
@@ -657,7 +618,7 @@ export default function HomeSections() {
       {/* 07 — Join */}
       <section
         id="join-community"
-        className="relative scroll-mt-16 overflow-hidden border-t border-line bg-squid text-white"
+        className="relative scroll-mt-16 overflow-hidden border-t border-line bg-squid bg-blueprint-dark text-white"
       >
         <Mosaic variant="banner" className="w-full" />
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-24">

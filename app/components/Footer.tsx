@@ -21,7 +21,7 @@ const SWATCHES = ["#ff6200", "#6ee750", "#0578ff", "#b052ff", "#ff4d8b"];
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-line bg-paper">
+    <footer className="relative z-10 border-t border-line">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>

@@ -14,9 +14,6 @@ const NAV_LINKS = [
   { label: "Contact Us", href: "/#contact" },
 ] as const;
 
-const JOIN_HREF =
-  "/#join-community";
-
 export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -61,9 +58,9 @@ export default function Navigation() {
             })}
           </ul>
           <a
-            href={JOIN_HREF}
+            href="#join-community"
             rel="noreferrer"
-            className="inline-flex h-10 items-center justify-center gap-2 bg-squid px-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0578ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+            className="inline-flex h-10 items-center justify-center gap-2 bg-ink px-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-squid transition-colors hover:bg-[#0578ff] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           >
             Join Community
             <svg
@@ -86,7 +83,7 @@ export default function Navigation() {
           aria-controls="mobile-menu"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           onClick={() => setMenuOpen((open) => !open)}
-          className="inline-flex h-10 w-10 items-center justify-center border border-line bg-white text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center border border-line bg-surface text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] lg:hidden"
         >
           <svg
             viewBox="0 0 24 24"
@@ -125,11 +122,11 @@ export default function Navigation() {
             ))}
           </ul>
           <a
-            href={JOIN_HREF}
+            href="https://www.meetup.com/aws-sbg-at-birsa-institute-of-technology-sindri/"
             target="_blank"
             rel="noreferrer"
             onClick={() => setMenuOpen(false)}
-            className="mt-4 flex h-11 w-full items-center justify-center bg-squid font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0578ff]"
+            className="mt-4 flex h-11 w-full items-center justify-center bg-ink font-mono text-xs font-semibold uppercase tracking-[0.12em] text-squid transition-colors hover:bg-[#0578ff] hover:text-white"
           >
             Join Community
           </a>

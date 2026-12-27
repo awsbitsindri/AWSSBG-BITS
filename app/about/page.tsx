@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import Navigation from "../components/Navigation";
 import { BRAND, GlyphTile, Mosaic, type GlyphName } from "../components/PixelArt";
 import { DOMAINS } from "../components/domains";
+import TeamCard from "../components/TeamCard";
 import { TEAM_MEMBERS } from "../components/team";
 
 export const metadata: Metadata = {
@@ -188,12 +189,12 @@ function SectionIntro({
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-paper font-sans text-ink">
+    <div className="min-h-screen font-sans text-ink">
       <Navigation />
 
-      <main className="relative overflow-hidden">
+      <main className="relative z-10 overflow-hidden">
         {/* Hero */}
-        <section className="border-b border-line bg-blueprint">
+        <section className="border-b border-line">
           <div className="mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8 lg:pb-24 lg:pt-32">
             <nav
               aria-label="Breadcrumb"
@@ -233,7 +234,7 @@ export default function AboutPage() {
                   ].map((chip) => (
                     <span
                       key={chip.label}
-                      className="inline-flex items-center gap-2 border border-line bg-white px-3 py-2"
+                      className="inline-flex items-center gap-2 border border-line bg-surface px-3 py-2"
                     >
                       <span
                         className="h-2.5 w-2.5"
@@ -256,7 +257,7 @@ export default function AboutPage() {
         {/* 01 — Our Agenda */}
         <section
           id="our-agenda"
-          className="scroll-mt-16 border-b border-line bg-paper"
+          className="scroll-mt-16 border-b border-line"
         >
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <SectionIntro
@@ -271,7 +272,7 @@ export default function AboutPage() {
               {AGENDA.map((item) => (
                 <article
                   key={item.title}
-                  className="group bg-paper p-6 transition-colors hover:bg-white sm:p-8"
+                  className="group bg-surface p-6 transition-colors hover:bg-surface-2 sm:p-8"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <GlyphTile
@@ -298,7 +299,7 @@ export default function AboutPage() {
         {/* 02 — What We Do */}
         <section
           id="what-we-do"
-          className="scroll-mt-16 border-b border-line bg-white"
+          className="scroll-mt-16 border-b border-line"
         >
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <SectionIntro
@@ -313,7 +314,7 @@ export default function AboutPage() {
               {WHAT_WE_DO.map((item) => (
                 <article
                   key={item.title}
-                  className="group flex flex-col border border-line bg-paper p-6 transition-colors hover:border-squid hover:bg-white"
+                  className="group flex flex-col border border-line bg-surface p-6 transition-colors hover:border-ink hover:bg-surface-2"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <span className="label-tag">{item.tag}</span>
@@ -341,7 +342,7 @@ export default function AboutPage() {
         {/* 03 — Associations */}
         <section
           id="associations"
-          className="scroll-mt-16 border-b border-line bg-paper"
+          className="scroll-mt-16 border-b border-line"
         >
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <SectionIntro
@@ -356,7 +357,7 @@ export default function AboutPage() {
               {ASSOCIATIONS.map((association) => (
                 <article
                   key={association.name}
-                  className="group flex gap-5 border border-line bg-white p-6 transition-colors hover:border-squid sm:p-7"
+                  className="group flex gap-5 border border-line bg-surface p-6 transition-colors hover:border-ink sm:p-7"
                 >
                   <GlyphTile
                     color={association.color}
@@ -388,7 +389,7 @@ export default function AboutPage() {
         {/* 04 — Domains */}
         <section
           id="domains"
-          className="scroll-mt-16 border-b border-line bg-white"
+          className="scroll-mt-16 border-b border-line"
         >
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -411,7 +412,7 @@ export default function AboutPage() {
                 <Link
                   key={domain.role}
                   href="/#domain"
-                  className="group flex items-center justify-between gap-4 border border-line bg-paper px-4 py-4 transition-colors hover:border-squid hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                  className="group flex items-center justify-between gap-4 border border-line bg-surface px-4 py-4 transition-colors hover:border-ink hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <span
@@ -442,7 +443,7 @@ export default function AboutPage() {
         {/* 05 — Team */}
         <section
           id="team"
-          className="scroll-mt-16 border-b border-line bg-paper"
+          className="scroll-mt-16 border-b border-line"
         >
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -460,31 +461,9 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {TEAM_MEMBERS.map((member, index) => (
-                <article
-                  key={member.role}
-                  className="flex items-start gap-3 border border-line bg-white px-4 py-4"
-                >
-                  <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center font-mono text-[11px] font-bold text-squid"
-                    style={{ backgroundColor: member.color }}
-                    aria-hidden="true"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-mono text-sm font-semibold tracking-[-0.02em]">
-                      {member.name}
-                    </span>
-                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-                      {member.role}
-                    </span>
-                    <span className="mt-2 block text-xs leading-5 text-muted">
-                      {member.responsibility}
-                    </span>
-                  </span>
-                </article>
+                <TeamCard key={member.name} member={member} index={index} />
               ))}
             </div>
 
@@ -498,7 +477,7 @@ export default function AboutPage() {
         </section>
 
         {/* Join strip */}
-        <section className="bg-squid text-white">
+        <section className="bg-squid bg-blueprint-dark text-white">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center lg:px-8">
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-sun">

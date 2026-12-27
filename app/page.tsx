@@ -1,20 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Footer from "./components/Footer";
 import HomeSections from "./components/HomeSections";
+import { isLoaderDone, LOADER_DONE_EVENT } from "./components/loader-state";
 import Navigation from "./components/Navigation";
 import { BRAND, Mosaic } from "./components/PixelArt";
-
-const CELL_SIZE = 60;
 
 const TOKENS = [
   { key: "aws", label: "AWS", mass: 1.15, accent: BRAND.blue },
   { key: "sbg", label: "SBG", mass: 1.0, accent: BRAND.pink },
   { key: "bits", label: "BITS", mass: 1.25, accent: BRAND.orange },
 ] as const;
-
-type Cell = { row: number; col: number } | null;
 
 type Body = {
   width: number;
@@ -34,8 +31,6 @@ const clamp = (value: number, min: number, max: number) =>
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export default function Home() {
-  const [activeCell, setActiveCell] = useState<Cell>(null);
-  const [introDone, setIntroDone] = useState(false);
   const screenRef = useRef<HTMLElement>(null);
   const tokenRefs = useRef<Array<HTMLDivElement | null>>([]);
 
@@ -198,7 +193,6 @@ export default function Home() {
           renderTokens();
           phase = "settled";
           rafId = 0;
-          setIntroDone(true);
           return;
         }
       }
@@ -264,7 +258,6 @@ export default function Home() {
         }
         phase = "settled";
         renderTokens();
-        setIntroDone(true);
         return;
       }
 
@@ -278,11 +271,26 @@ export default function Home() {
       measureAndReset();
     };
 
-    const fallbackTimer = window.setTimeout(startOnce, 700);
-    if ("fonts" in document) {
-      document.fonts.ready.then(startOnce).catch(startOnce);
+    let fallbackTimer = 0;
+    let scheduled = false;
+
+    const scheduleStart = () => {
+      if (scheduled || cancelled) return;
+      scheduled = true;
+      fallbackTimer = window.setTimeout(startOnce, 700);
+      if ("fonts" in document) {
+        document.fonts.ready.then(startOnce).catch(startOnce);
+      } else {
+        startOnce();
+      }
+    };
+
+    // Hold the hero intro until the loading screen has finished, so the full
+    // AWS / SBG / BITS sequence plays out in view at a steady frame rate.
+    if (isLoaderDone()) {
+      scheduleStart();
     } else {
-      startOnce();
+      window.addEventListener(LOADER_DONE_EVENT, scheduleStart, { once: true });
     }
 
     const onResize = () => {
@@ -296,6 +304,7 @@ export default function Home() {
     return () => {
       cancelled = true;
       window.clearTimeout(fallbackTimer);
+      window.removeEventListener(LOADER_DONE_EVENT, scheduleStart);
       window.removeEventListener("resize", onResize);
       if (rafId) cancelAnimationFrame(rafId);
     };
@@ -304,22 +313,11 @@ export default function Home() {
   return (
     <>
       <Navigation />
-      <main>
+      <main className="relative z-10">
         <section
           id="top"
           ref={screenRef}
-          className="relative min-h-screen w-full overflow-hidden bg-paper bg-blueprint"
-          onPointerMove={(event) => {
-            if (!introDone) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            const col = Math.floor((event.clientX - rect.left) / CELL_SIZE);
-            const row = Math.floor((event.clientY - rect.top) / CELL_SIZE);
-
-            setActiveCell((prev) =>
-              prev && prev.row === row && prev.col === col ? prev : { row, col },
-            );
-          }}
-          onPointerLeave={() => setActiveCell(null)}
+          className="relative min-h-screen w-full overflow-hidden"
         >
           <div
             aria-hidden="true"
@@ -349,20 +347,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-
-          {introDone && activeCell && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute z-0 border border-[#0578ff]"
-              style={{
-                left: activeCell.col * CELL_SIZE,
-                top: activeCell.row * CELL_SIZE,
-                width: CELL_SIZE,
-                height: CELL_SIZE,
-                backgroundColor: "rgba(5, 120, 255, 0.14)",
-              }}
-            />
-          )}
 
           {TOKENS.map((token, index) => (
             <div

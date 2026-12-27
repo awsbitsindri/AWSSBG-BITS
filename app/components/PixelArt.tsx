@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 
 export const BRAND = {
-  ink: "#16191f",
+  ink: "#f4f5f7",
   squid: "#080808",
-  paper: "#f8f8f8",
+  paper: "#0b0d11",
   orange: "#ff6200",
   lime: "#6ee750",
   blue: "#0578ff",
