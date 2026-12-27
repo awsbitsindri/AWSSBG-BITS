@@ -1,16 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f8f8;
+  --foreground: #16191f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: #f8f8f8;
+  --color-ink: #16191f;
+  --color-squid: #080808;
+  --color-muted: #545b64;
+  --color-line: #e1e3e5;
+  --color-sun: #ffd863;
+  --color-aqua: #00a6c8;
+  --color-coral: #ff997a;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --animate-nav-enter: nav-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-nav-enter: nav-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes nav-enter {
@@ -24,15 +32,80 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes mosaic-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html {
+  background: #f8f8f8;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #ffd863;
+  color: #080808;
+}
+
+@layer components {
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgba(22, 25, 31, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22, 25, 31, 0.055) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .section-kicker {
+    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-muted;
+  }
+
+  .label-tag {
+    @apply inline-flex items-center bg-squid px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white;
+  }
+
+  .btn-dark {
+    @apply inline-flex h-11 items-center justify-center gap-2 bg-squid px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#0578ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f8f8];
+  }
+
+  .btn-outline {
+    @apply inline-flex h-11 items-center justify-center gap-2 border border-ink bg-transparent px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f8f8];
+  }
+
+  .btn-light {
+    @apply inline-flex h-11 items-center justify-center gap-2 bg-white px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-sun focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex h-11 items-center justify-center gap-2 border border-white/25 px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink underline decoration-2 underline-offset-4 transition-colors hover:text-[#0578ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f8f8];
+  }
 }

@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Footer from "./components/Footer";
+import HomeSections from "./components/HomeSections";
 import Navigation from "./components/Navigation";
+import { BRAND, Mosaic } from "./components/PixelArt";
 
 const CELL_SIZE = 60;
 
 const TOKENS = [
-  { key: "aws", label: "AWS", mass: 1.15 },
-  { key: "sbg", label: "SBG", mass: 1.0 },
-  { key: "bits", label: "BITS", mass: 1.25 },
+  { key: "aws", label: "AWS", mass: 1.15, accent: BRAND.blue },
+  { key: "sbg", label: "SBG", mass: 1.0, accent: BRAND.pink },
+  { key: "bits", label: "BITS", mass: 1.25, accent: BRAND.orange },
 ] as const;
 
 type Cell = { row: number; col: number } | null;
@@ -229,11 +232,7 @@ export default function Home() {
 
       const holdGap = Math.max(gap * 2, 22);
       const holdLeft = (width - (widths[0] + widths[1] + holdGap)) / 2;
-      const hold = [
-        holdLeft,
-        holdLeft + widths[0] + holdGap,
-        0,
-      ];
+      const hold = [holdLeft, holdLeft + widths[0] + holdGap, 0];
 
       const starts = [
         -widths[0] - 24,
@@ -304,49 +303,102 @@ export default function Home() {
 
   return (
     <>
-      {introDone && <Navigation />}
-      <main
-        id="top"
-        ref={screenRef}
-        className="relative min-h-screen w-full overflow-hidden bg-black [background-image:linear-gradient(to_right,#ffffff0f_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0f_1px,transparent_1px)] [background-size:60px_60px]"
-        onPointerMove={(event) => {
-          if (!introDone) return;
-          const rect = event.currentTarget.getBoundingClientRect();
-          const col = Math.floor((event.clientX - rect.left) / CELL_SIZE);
-          const row = Math.floor((event.clientY - rect.top) / CELL_SIZE);
+      <Navigation />
+      <main>
+        <section
+          id="top"
+          ref={screenRef}
+          className="relative min-h-screen w-full overflow-hidden bg-paper bg-blueprint"
+          onPointerMove={(event) => {
+            if (!introDone) return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            const col = Math.floor((event.clientX - rect.left) / CELL_SIZE);
+            const row = Math.floor((event.clientY - rect.top) / CELL_SIZE);
 
-          setActiveCell((prev) =>
-            prev && prev.row === row && prev.col === col ? prev : { row, col },
-          );
-        }}
-        onPointerLeave={() => setActiveCell(null)}
-      >
-        {introDone && activeCell && (
+            setActiveCell((prev) =>
+              prev && prev.row === row && prev.col === col ? prev : { row, col },
+            );
+          }}
+          onPointerLeave={() => setActiveCell(null)}
+        >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute z-0 border border-purple-300/80 shadow-[0_0_28px_rgba(168,85,247,0.8)]"
-            style={{
-              left: activeCell.col * CELL_SIZE,
-              top: activeCell.row * CELL_SIZE,
-              width: CELL_SIZE,
-              height: CELL_SIZE,
-              backgroundColor: "#a976d9",
-            }}
-          />
-        )}
-
-        {TOKENS.map((token, index) => (
-          <div
-            key={token.key}
-            ref={(el) => {
-              tokenRefs.current[index] = el;
-            }}
-            className="pointer-events-none absolute left-0 top-1/2 z-10 select-none whitespace-nowrap font-sans text-[clamp(2.75rem,8vw,7rem)] font-black uppercase leading-none tracking-[-0.07em] text-purple-400 opacity-0 will-change-transform [text-shadow:0_0_32px_rgba(168,85,247,0.65)]"
+            className="pointer-events-none absolute right-0 top-16 z-0 p-4 sm:right-6 sm:top-24 lg:right-16 lg:top-28"
           >
-            {token.label}
+            <Mosaic variant="hero" className="w-28 sm:w-40 lg:w-52" />
           </div>
-        ))}
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-28 left-0 z-0 hidden xl:block"
+          >
+            <div className="grid grid-cols-3">
+              {[
+                BRAND.violet,
+                BRAND.sun,
+                BRAND.blue,
+                BRAND.pink,
+                BRAND.lime,
+                BRAND.orange,
+              ].map((color, index) => (
+                <span
+                  key={`${color}-${index}`}
+                  className="h-5 w-5"
+                  style={{ backgroundColor: color }}
+                />
+              ))}
+            </div>
+          </div>
+
+          {introDone && activeCell && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute z-0 border border-[#0578ff]"
+              style={{
+                left: activeCell.col * CELL_SIZE,
+                top: activeCell.row * CELL_SIZE,
+                width: CELL_SIZE,
+                height: CELL_SIZE,
+                backgroundColor: "rgba(5, 120, 255, 0.14)",
+              }}
+            />
+          )}
+
+          {TOKENS.map((token, index) => (
+            <div
+              key={token.key}
+              ref={(el) => {
+                tokenRefs.current[index] = el;
+              }}
+              className="pointer-events-none absolute left-0 top-1/2 z-10 select-none whitespace-nowrap font-mono text-[clamp(2.5rem,7.6vw,7rem)] font-black uppercase leading-none tracking-[-0.07em] text-ink opacity-0 will-change-transform"
+              style={{ textShadow: `0.045em 0.045em 0 ${token.accent}` }}
+            >
+              {token.label}
+            </div>
+          ))}
+
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-4 pb-7 sm:px-6 lg:px-8">
+            <div className="mx-auto flex w-full max-w-7xl items-end justify-between gap-6">
+              <div>
+                <span className="label-tag">AWS Student Builder Group</span>
+                <p className="mt-3 max-w-sm font-mono text-[11px] uppercase leading-5 tracking-[0.12em] text-muted">
+                  BIT Sindri · Learn cloud. Build useful things. Grow builders.
+                </p>
+              </div>
+              <a
+                href="#about"
+                className="pointer-events-auto hidden items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink underline decoration-2 underline-offset-4 transition-colors hover:text-[#0578ff] sm:inline-flex"
+              >
+                Scroll to explore
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <HomeSections />
       </main>
+      <Footer />
     </>
   );
 }
