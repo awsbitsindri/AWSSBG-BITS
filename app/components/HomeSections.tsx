@@ -233,9 +233,13 @@ export default function HomeSections() {
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {EVENTS.map((event) => (
-              <article
+              <a
                 key={event.title}
-                className="group flex flex-col border border-line bg-surface transition-colors hover:border-ink hover:bg-surface-2"
+                href={event.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`View ${event.title} on Meetup (opens in a new tab)`}
+                className="group flex cursor-pointer flex-col border border-line bg-surface transition-colors hover:border-ink hover:bg-surface-2"
               >
                 <div className="relative aspect-video overflow-hidden border-b border-line bg-line">
                   <Image
@@ -288,20 +292,10 @@ export default function HomeSections() {
                       <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                         {event.attendees} attendees
                       </span>
-                      <a
-                        href={event.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`View ${event.title} on Meetup (opens in a new tab)`}
-                        className="link-arrow"
-                      >
-                        Meetup
-                        <ArrowUpRight />
-                      </a>
                     </div>
                   </div>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </div>

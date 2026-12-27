@@ -25,7 +25,7 @@ export const EVENTS: CommunityEvent[] = [
     dateTime: "2026-12-21T16:00:00+05:30",
     time: "4:00 PM IST",
     mode: "In person",
-    location: "IT Building, BIT Sindri",
+    location: "Admin Block, BIT Sindri",
     attendees: 53,
     tag: "Campus Challenge",
     href: `${MEETUP_URL}events/317763326/`,
