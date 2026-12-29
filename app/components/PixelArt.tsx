@@ -1,18 +1,39 @@
 import type { CSSProperties } from "react";
 
 export const BRAND = {
-  ink: "#f4f5f7",
+  ink: "#f9f9f9",
   squid: "#080808",
-  paper: "#0b0d11",
+  paper: "#080808",
   orange: "#ff6200",
   lime: "#6ee750",
   blue: "#0578ff",
   violet: "#b052ff",
   pink: "#ff4d8b",
   sun: "#ffd863",
-  aqua: "#00a6c8",
+  aqua: "#44b9d6",
   coral: "#ff997a",
 } as const;
+
+export const HOVER_PALETTE = [
+  BRAND.orange,
+  BRAND.lime,
+  BRAND.blue,
+  BRAND.violet,
+  BRAND.pink,
+  BRAND.sun,
+  BRAND.aqua,
+  BRAND.coral,
+  "#ca9aff",
+  "#5c7fff",
+] as const;
+
+export function headingColor(seed: string) {
+  let hash = 0;
+  for (let index = 0; index < seed.length; index += 1) {
+    hash = (hash * 31 + seed.charCodeAt(index)) | 0;
+  }
+  return HOVER_PALETTE[Math.abs(hash) % HOVER_PALETTE.length];
+}
 
 export type GlyphName =
   | "check"

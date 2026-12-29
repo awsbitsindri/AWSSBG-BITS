@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0d11;
-  --foreground: #f4f5f7;
+  --background: #080808;
+  --foreground: #f9f9f9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-paper: #0b0d11;
-  --color-surface: #12151b;
-  --color-surface-2: #191d26;
-  --color-ink: #f4f5f7;
-  --color-squid: #050608;
-  --color-muted: #99a1ac;
-  --color-line: #252a33;
+  --color-paper: #080808;
+  --color-surface: #1a1a1a;
+  --color-surface-2: #242424;
+  --color-ink: #f9f9f9;
+  --color-squid: #080808;
+  --color-muted: #b4b4bb;
+  --color-line: #3b3b3b;
   --color-sun: #ffd863;
-  --color-aqua: #00a6c8;
+  --color-aqua: #44b9d6;
   --color-coral: #ff997a;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-gotham);
+  --font-mono: var(--font-gotham);
+  --font-maus: var(--font-maus-display);
+  --font-nelratine: var(--font-nelratine-display);
   --animate-nav-enter: nav-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -96,7 +98,7 @@
 }
 
 html {
-  background: #0b0d11;
+  background: #080808;
   color-scheme: dark;
   scroll-behavior: smooth;
 }
@@ -118,29 +120,24 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-gotham), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-maus), Arial, Helvetica, sans-serif;
 }
 
 ::selection {
-  background: #ffd863;
+  background: #ca9aff;
   color: #080808;
 }
 
 @layer components {
-  .bg-blueprint {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  .bg-blueprint-dark {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
   .section-kicker {
     @apply font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-muted;
   }
@@ -150,11 +147,11 @@ body {
   }
 
   .btn-dark {
-    @apply inline-flex h-11 items-center justify-center gap-2 bg-ink px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-squid transition-colors hover:bg-sun hover:text-squid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    @apply inline-flex h-11 items-center justify-center gap-2 bg-ink px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-squid transition-colors hover:bg-sun hover:text-squid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b052ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 
   .btn-outline {
-    @apply inline-flex h-11 items-center justify-center gap-2 border border-ink bg-transparent px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-squid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    @apply inline-flex h-11 items-center justify-center gap-2 border border-ink bg-transparent px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-squid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b052ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 
   .btn-light {
@@ -166,6 +163,113 @@ body {
   }
 
   .link-arrow {
-    @apply inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink underline decoration-2 underline-offset-4 transition-colors hover:text-[#0578ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    @apply inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink underline decoration-2 underline-offset-4 transition-colors hover:text-[#b052ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b052ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+}
+
+.nav-link-fill {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link-fill:hover,
+.nav-link-fill:active,
+.nav-link-fill:focus-visible,
+.nav-link-fill[aria-current="page"] {
+  color: var(--nav-accent, #f9f9f9);
+}
+
+.loop-carousel {
+  position: relative;
+  height: 230px;
+  perspective: 1100px;
+}
+
+.loop-phrase-slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.loop-phrase-enter {
+  z-index: 2;
+  animation: loop-card-enter 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.loop-phrase-exit {
+  z-index: 1;
+  animation: loop-card-exit 0.68s cubic-bezier(0.55, 0, 0.55, 0.2) both;
+}
+
+.loop-phrase-title {
+  font-family: var(--font-maus), Arial, Helvetica, sans-serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.loop-phrase-copy {
+  max-width: 34ch;
+  margin-top: 0.9rem;
+  color: #b4b4bb;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.loop-recycle {
+  animation: loop-recycle-spin 9s linear infinite;
+}
+
+@keyframes loop-card-enter {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) translateX(120px) rotateY(20deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes loop-card-exit {
+  from {
+    opacity: 1;
+    transform: perspective(1100px) translateX(0) rotateY(0deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: perspective(1100px) translateX(-120px) rotateY(-20deg) scale(0.95);
+  }
+}
+
+@keyframes loop-recycle-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loop-phrase-enter,
+  .loop-phrase-exit,
+  .loop-recycle {
+    animation: none;
+  }
+
+  .loop-phrase-enter {
+    opacity: 1;
+  }
+
+  .loop-phrase-exit {
+    display: none;
   }
 }

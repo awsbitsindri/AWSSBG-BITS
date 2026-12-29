@@ -1,24 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BRAND } from "./PixelArt";
+import { HOVER_PALETTE } from "./PixelArt";
 
 const CELL_SIZE = 60;
 const HOLD_MS = 550;
 const FADE_MS = 650;
-
-const PALETTE = [
-  BRAND.orange,
-  BRAND.lime,
-  BRAND.blue,
-  BRAND.violet,
-  BRAND.pink,
-  BRAND.sun,
-  BRAND.aqua,
-  BRAND.coral,
-  "#ffb84d",
-  "#5ed3ff",
-];
 
 type PixelCell = {
   row: number;
@@ -98,8 +85,8 @@ export default function PixelGridHover() {
           if (neighbor) blocked.add(neighbor.color);
         }
       }
-      const options = PALETTE.filter((color) => !blocked.has(color));
-      const pool = options.length > 0 ? options : PALETTE;
+      const options = HOVER_PALETTE.filter((color) => !blocked.has(color));
+      const pool = options.length > 0 ? options : HOVER_PALETTE;
       return pool[Math.floor(Math.random() * pool.length)];
     };
 
@@ -135,6 +122,20 @@ export default function PixelGridHover() {
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch" && event.buttons === 0) return;
+      const blockedRects = ["header nav", "#mobile-menu"]
+        .map((selector) => document.querySelector(selector)?.getBoundingClientRect())
+        .filter((rect): rect is DOMRect => Boolean(rect));
+      const insideNavbar = blockedRects.some(
+        (rect) =>
+          event.clientX >= rect.left - 8 &&
+          event.clientX <= rect.right + 8 &&
+          event.clientY >= rect.top - 8 &&
+          event.clientY <= rect.bottom + 8,
+      );
+      if (insideNavbar) {
+        releaseCurrent();
+        return;
+      }
       const col = Math.floor(event.clientX / CELL_SIZE);
       const row = Math.floor((event.clientY + window.scrollY) / CELL_SIZE);
       const key = `${row}:${col}`;

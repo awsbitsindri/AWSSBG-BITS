@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { BRAND, GlyphTile } from "./PixelArt";
+import { BRAND, GlyphTile, headingColor } from "./PixelArt";
 import type { TeamMember } from "./team";
 
 function InstagramIcon({ className = "h-[18px] w-[18px]" }: { className?: string }) {
@@ -101,7 +101,7 @@ function PlatformLink({
       rel={external ? "noreferrer" : undefined}
       aria-label={`${label}${external ? " (opens in a new tab)" : ""}`}
       title={label}
-      className="group/icon relative flex h-10 w-10 items-center justify-center border border-transparent text-squid transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+      className="group/icon relative flex h-10 w-10 items-center justify-center border border-transparent text-squid transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b052ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
       style={{ backgroundColor: color }}
     >
       {children}
@@ -131,7 +131,7 @@ export default function TeamCard({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-blueprint">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3">
             <GlyphTile
               color={member.color}
               glyph={member.glyph}
@@ -150,7 +150,10 @@ export default function TeamCard({
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
           {member.role}
         </p>
-        <h3 className="mt-1.5 font-mono text-xl font-semibold leading-tight tracking-[-0.035em]">
+        <h3
+          style={{ color: headingColor(`${member.name}-${index}`) }}
+          className="mt-1.5 font-mono text-xl font-semibold leading-tight tracking-[-0.035em]"
+        >
           {member.name}
         </h3>
 
