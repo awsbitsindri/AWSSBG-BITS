@@ -97,7 +97,7 @@ export default function LoadingScreen() {
       </span>
       <div
         aria-hidden="true"
-        className={`fixed inset-0 z-[100] flex flex-col bg-paper transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+        className={`fixed inset-0 z-[100] flex flex-col bg-paper bg-blueprint transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
           leaving
             ? "pointer-events-none -translate-y-full opacity-0"
             : "translate-y-0 opacity-100"
@@ -133,7 +133,7 @@ export default function LoadingScreen() {
           <div className="loader-enter mt-8 flex items-center gap-3">
             <LogoMark className="h-8 w-8 sm:h-9 sm:w-9" />
             <span className="font-mono text-xl font-bold tracking-[-0.05em] text-ink sm:text-2xl">
-              AWSSBG<span className="text-[#b052ff]">/</span>BITS
+              AWSSBG<span className="text-[#0578ff]">/</span>BITS
             </span>
           </div>
           <p className="loader-enter mt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted [animation-delay:250ms]">

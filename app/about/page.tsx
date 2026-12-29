@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Footer from "../components/Footer";
 import Navigation from "../components/Navigation";
-import PageHero from "../components/PageHero";
-import {
-  BRAND,
-  GlyphTile,
-  headingColor,
-  type GlyphName,
-} from "../components/PixelArt";
-import PhraseCarousel from "../components/PhraseCarousel";
+import { BRAND, GlyphTile, Mosaic, type GlyphName } from "../components/PixelArt";
+import { DOMAINS } from "../components/domains";
+import TeamCard from "../components/TeamCard";
+import { TEAM_MEMBERS } from "../components/team";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about AWSSBG BITS — our agenda, what we do, and the associations that support our builders.",
+    "Learn about AWSSBG BITS — our agenda, what we do, the nine domains and team members that run our community, and the associations that support our builders.",
 };
 
 const AGENDA: {
@@ -93,33 +90,6 @@ const WHAT_WE_DO: {
     color: BRAND.violet,
     glyph: "dots",
   },
-  {
-    code: "EV",
-    tag: "Plan",
-    title: "Events and learning tracks",
-    description:
-      "The team plans workshops, technical sessions, hackathons, and cohorts from the first idea to the final check-in.",
-    color: BRAND.orange,
-    glyph: "check",
-  },
-  {
-    code: "LB",
-    tag: "Build",
-    title: "Labs, projects, and demos",
-    description:
-      "Technical leads design hands-on AWS labs, review project architecture, and keep our builder stack practical and current.",
-    color: BRAND.blue,
-    glyph: "bolt",
-  },
-  {
-    code: "ST",
-    tag: "Share",
-    title: "Stories, design, and community",
-    description:
-      "From campaigns and playbooks to visuals and aftermovies, the crew makes sure what we learn reaches the whole community.",
-    color: BRAND.pink,
-    glyph: "spark",
-  },
 ];
 
 const ASSOCIATIONS: {
@@ -192,30 +162,21 @@ function SectionIntro({
   glyph,
   color,
 }: {
-  number?: string;
-  label?: string;
+  number: string;
+  label: string;
   title: string;
   description: string;
   glyph: GlyphName;
   color: string;
 }) {
-  const hasKicker = Boolean(number && label);
-
   return (
     <div className="max-w-3xl">
-      {hasKicker && (
-        <p className="section-kicker">
-          {number} / {label}
-        </p>
-      )}
-      <div
-        className={`${hasKicker ? "mt-5 " : ""}flex items-center gap-4`}
-      >
+      <p className="section-kicker">
+        {number} / {label}
+      </p>
+      <div className="mt-5 flex items-start gap-4">
         <GlyphTile color={color} glyph={glyph} />
-        <h2
-          style={{ color: headingColor(`${number ?? ""}-${label ?? ""}-${title}`) }}
-          className="font-mono text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-4xl"
-        >
+        <h2 className="font-mono text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-4xl">
           {title}
         </h2>
       </div>
@@ -233,80 +194,147 @@ export default function AboutPage() {
 
       <main className="relative z-10 overflow-hidden">
         {/* Hero */}
-        <PageHero
-          label="About"
-          title={
-            <>
-              About
-              <br />
-              <span className="text-[#b052ff]">AWSSBG</span> BITS
-            </>
-          }
-          description="A student-led cloud, AI, and builder community at BIT Sindri, Dhanbad. We learn in public, ship real projects, and help each other grow."
-          color={BRAND.violet}
-          glyph="target"
-        >
-          <div className="mt-8 grid max-w-2xl gap-px border border-line bg-line sm:grid-cols-2">
-            {[
-              { label: "Campus", value: "BIT Sindri, Dhanbad" },
-              { label: "Focus", value: "Cloud, AWS, AI, DevOps" },
-              { label: "Built by", value: "Students, for students" },
-              { label: "Rhythm", value: "Learn, build, share" },
-            ].map((fact) => (
-              <div key={fact.label} className="bg-surface px-4 py-3">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
-                  {fact.label}
-                </p>
-                <p className="mt-1 font-mono text-sm font-semibold tracking-[-0.02em]">
-                  {fact.value}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5 max-w-xl border-t border-line pt-4 text-sm leading-6 text-muted/80">
-            By registering for events, you certify that you have read and agree
-            to the AWS Event Terms and Conditions.
-          </p>
-        </PageHero>
+        <section className="border-b border-line">
+          <div className="mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8 lg:pb-24 lg:pt-32">
+            <nav
+              aria-label="Breadcrumb"
+              className="font-mono text-xs text-muted"
+            >
+              <Link
+                href="/"
+                className="underline decoration-muted/50 underline-offset-4 transition-colors hover:text-ink"
+              >
+                AWSSBG BITS
+              </Link>
+              <span className="mx-2 text-muted/60" aria-hidden="true">
+                /
+              </span>
+              <span className="text-ink">About</span>
+            </nav>
 
-        {/* Our Agenda + What We Do */}
+            <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+              <div>
+                <span className="label-tag">About AWSSBG</span>
+                <h1 className="mt-5 font-mono text-4xl font-semibold leading-[1.02] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
+                  About
+                  <br />
+                  <span className="text-[#0578ff]">AWSSBG</span> BITS
+                </h1>
+                <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg">
+                  AWSSBG BITS is a student-led AWS builder community at BIT
+                  Sindri. We bring curious students together to learn cloud
+                  skills, explore applied AI, and turn classroom ideas into
+                  working projects.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                  {[
+                    { label: "Learn together", color: BRAND.orange },
+                    { label: "Build in the open", color: BRAND.blue },
+                    { label: "Share what works", color: BRAND.lime },
+                  ].map((chip) => (
+                    <span
+                      key={chip.label}
+                      className="inline-flex items-center gap-2 border border-line bg-surface px-3 py-2"
+                    >
+                      <span
+                        className="h-2.5 w-2.5"
+                        style={{ backgroundColor: chip.color }}
+                        aria-hidden="true"
+                      />
+                      {chip.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="justify-self-start lg:justify-self-end">
+                <Mosaic variant="hero" className="w-44 sm:w-56 lg:w-64" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 01 — Our Agenda */}
         <section
           id="our-agenda"
-          className="scroll-mt-16"
+          className="scroll-mt-16 border-b border-line"
         >
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="grid gap-14 lg:grid-cols-2 lg:gap-8">
-              <div>
-                <SectionIntro
-                  title="Why we exist"
-                  description="We want every member to leave with more than notes — a sharper cloud instinct, a few shipped projects, and people to build with."
-                  glyph="target"
-                  color={BRAND.orange}
-                />
-                <div className="mt-6">
-                  <PhraseCarousel
-                    items={AGENDA}
-                    intervalMs={4200}
-                    ariaLabel="Why we exist"
-                  />
-                </div>
-              </div>
+            <SectionIntro
+              number="01"
+              label="Our Agenda"
+              title="Why we exist"
+              description="We want every member to leave with more than notes — a sharper cloud instinct, a few shipped projects, and people to build with."
+              glyph="target"
+              color={BRAND.orange}
+            />
+            <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
+              {AGENDA.map((item) => (
+                <article
+                  key={item.title}
+                  className="group bg-surface p-6 transition-colors hover:bg-surface-2 sm:p-8"
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <GlyphTile
+                      color={item.color}
+                      glyph={item.glyph}
+                      className="transition-transform duration-200 group-hover:-rotate-3"
+                    />
+                    <span className="font-mono text-3xl font-semibold leading-none tracking-[-0.05em] text-muted/70">
+                      {item.number}
+                    </span>
+                  </div>
+                  <h3 className="mt-8 font-mono text-xl font-semibold tracking-[-0.035em]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">
+                    {item.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-              <div id="what-we-do" className="scroll-mt-16">
-                <SectionIntro
-                  title="Built around doing"
-                  description="Our calendar mixes structured learning with open build time, so members can pick up new skills and put them to work right away."
-                  glyph="bolt"
-                  color={BRAND.blue}
-                />
-                <div className="mt-6">
-                  <PhraseCarousel
-                    items={WHAT_WE_DO}
-                    intervalMs={5200}
-                    ariaLabel="Built around doing"
+        {/* 02 — What We Do */}
+        <section
+          id="what-we-do"
+          className="scroll-mt-16 border-b border-line"
+        >
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+            <SectionIntro
+              number="02"
+              label="What We Do"
+              title="Built around doing"
+              description="Our calendar mixes structured learning with open build time, so members can pick up new skills and put them to work right away."
+              glyph="bolt"
+              color={BRAND.blue}
+            />
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {WHAT_WE_DO.map((item) => (
+                <article
+                  key={item.title}
+                  className="group flex flex-col border border-line bg-surface p-6 transition-colors hover:border-ink hover:bg-surface-2"
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="label-tag">{item.tag}</span>
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                      {item.code}
+                    </span>
+                  </div>
+                  <GlyphTile
+                    color={item.color}
+                    glyph={item.glyph}
+                    className="mt-8 transition-transform duration-200 group-hover:-rotate-3"
                   />
-                </div>
-              </div>
+                  <h3 className="mt-6 font-mono text-lg font-semibold leading-snug tracking-[-0.03em]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">
+                    {item.description}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -314,7 +342,7 @@ export default function AboutPage() {
         {/* 03 — Associations */}
         <section
           id="associations"
-          className="scroll-mt-16"
+          className="scroll-mt-16 border-b border-line"
         >
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <SectionIntro
@@ -345,10 +373,7 @@ export default function AboutPage() {
                         {association.initials}
                       </span>
                     </div>
-                    <h3
-                      style={{ color: headingColor(association.name) }}
-                      className="mt-1.5 font-mono text-lg font-semibold tracking-[-0.03em]"
-                    >
+                    <h3 className="mt-1.5 font-mono text-lg font-semibold tracking-[-0.03em]">
                       {association.name}
                     </h3>
                     <p className="mt-2.5 text-sm leading-6 text-muted">
@@ -361,17 +386,104 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* 04 — Domains */}
+        <section
+          id="domains"
+          className="scroll-mt-16 border-b border-line"
+        >
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+              <SectionIntro
+                number="04"
+                label="Domains"
+                title="Nine domains, one crew"
+                description="The community is run by nine domain leads. Each one owns a part of the builder experience — explore them all and find where you want to help."
+                glyph="spark"
+                color={BRAND.pink}
+              />
+              <Mosaic
+                variant="compact"
+                className="hidden w-28 shrink-0 sm:block lg:w-32"
+              />
+            </div>
+
+            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {DOMAINS.map((domain) => (
+                <Link
+                  key={domain.role}
+                  href="/#domain"
+                  className="group flex items-center justify-between gap-4 border border-line bg-surface px-4 py-4 transition-colors hover:border-ink hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span
+                      className="flex h-8 w-8 shrink-0 items-center justify-center font-mono text-[11px] font-bold text-squid"
+                      style={{ backgroundColor: domain.color }}
+                      aria-hidden="true"
+                    >
+                      {domain.number}
+                    </span>
+                    <span className="truncate font-mono text-sm font-semibold tracking-[-0.02em]">
+                      {domain.role}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted transition-colors group-hover:text-ink" />
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-8">
+              <Link href="/#domain" className="link-arrow">
+                Meet the domains
+                <ArrowUpRight />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 05 — Team */}
+        <section
+          id="team"
+          className="scroll-mt-16 border-b border-line"
+        >
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+              <SectionIntro
+                number="05"
+                label="Team"
+                title="Meet the crew"
+                description="The nine domain leads who keep AWSSBG BITS running — from planning events and running labs to designing the visuals and telling our story."
+                glyph="dots"
+                color={BRAND.pink}
+              />
+              <Mosaic
+                variant="compact"
+                className="hidden w-28 shrink-0 sm:block lg:w-32"
+              />
+            </div>
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {TEAM_MEMBERS.map((member, index) => (
+                <TeamCard key={member.name} member={member} index={index} />
+              ))}
+            </div>
+
+            <div className="mt-8">
+              <Link href="/#team" className="link-arrow">
+                Meet the team
+                <ArrowUpRight />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Join strip */}
-        <section className="bg-squid text-white">
+        <section className="bg-squid bg-blueprint-dark text-white">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center lg:px-8">
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-sun">
                 Join the community
               </p>
-              <h2
-                style={{ color: headingColor("ready-to-build") }}
-                className="mt-2 font-mono text-2xl font-semibold tracking-[-0.04em] sm:text-3xl"
-              >
+              <h2 className="mt-2 font-mono text-2xl font-semibold tracking-[-0.04em] sm:text-3xl">
                 Ready to build something real?
               </h2>
             </div>

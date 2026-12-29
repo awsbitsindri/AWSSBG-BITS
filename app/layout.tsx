@@ -1,34 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono } from "next/font/google";
 import LoadingScreen from "./components/LoadingScreen";
 import PixelGridHover from "./components/PixelGridHover";
-import RetroCyberBackground from "./components/RetroCyberBackground";
 import "./globals.css";
 
-const maus = localFont({
-  src: "./fonts/maus.ttf",
-  variable: "--font-maus-display",
-  display: "swap",
-  fallback: ["Arial", "Helvetica", "sans-serif"],
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
 });
 
-const nelratineEmbers = localFont({
-  src: "./fonts/Nelratine-Embers.otf",
-  variable: "--font-nelratine-display",
-  display: "swap",
-  fallback: ["Arial", "Helvetica", "sans-serif"],
-});
-
-const gotham = localFont({
-  src: [
-    { path: "./fonts/Gotham-Book.otf", weight: "400", style: "normal" },
-    { path: "./fonts/Gotham-Medium.otf", weight: "500", style: "normal" },
-    { path: "./fonts/Gotham-Bold.otf", weight: "700", style: "normal" },
-    { path: "./fonts/Gotham-Black.otf", weight: "900", style: "normal" },
-  ],
-  variable: "--font-gotham",
-  display: "swap",
-  fallback: ["Arial", "Helvetica", "sans-serif"],
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -41,19 +24,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  themeColor: "#0b0d11",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
-      className={`${maus.variable} ${nelratineEmbers.variable} ${gotham.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full flex flex-col bg-paper text-ink">
+      <body className="relative min-h-full flex flex-col bg-paper bg-blueprint text-ink">
         <LoadingScreen />
-        <RetroCyberBackground />
         <PixelGridHover />
         {children}
       </body>

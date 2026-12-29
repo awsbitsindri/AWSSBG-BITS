@@ -12,14 +12,14 @@ const LOGO_ROWS = [
 
 const LOGO_COLORS = [
   "#ff6200",
-  "#ffd863",
   "#6ee750",
-  "#44b9d6",
   "#0578ff",
-  "#5c7fff",
   "#b052ff",
-  "#ca9aff",
   "#ff4d8b",
+  "#ff6200",
+  "#6ee750",
+  "#0578ff",
+  "#b052ff",
 ] as const;
 
 export default function LogoMark({ className }: { className?: string }) {
