@@ -4,6 +4,7 @@ import { BRAND, GlyphTile, Mosaic, type GlyphName } from "./PixelArt";
 import { CONTACT_CHANNELS } from "./contact";
 import { DOMAINS } from "./domains";
 import { EVENTS, MEETUP_URL, TOTAL_ATTENDEES } from "./events";
+import MorphMosaic from "./MorphMosaic";
 import TeamCard from "./TeamCard";
 import { TEAM_MEMBERS } from "./team";
 
@@ -614,7 +615,12 @@ export default function HomeSections() {
         id="join-community"
         className="relative scroll-mt-16 overflow-hidden border-t border-line bg-squid bg-blueprint-dark text-white"
       >
-        <Mosaic variant="banner" className="w-full" />
+        <div
+          data-mosaic-banner
+          aria-hidden="true"
+          className="w-full"
+          style={{ aspectRatio: "12 / 1" }}
+        />
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-24">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-sun">
@@ -657,9 +663,15 @@ export default function HomeSections() {
           </div>
 
           <div className="w-56 max-w-full justify-self-start sm:w-72 lg:w-full lg:max-w-sm lg:justify-self-end">
-            <Mosaic variant="grid" className="w-full" />
+            <div
+              data-mosaic-grid
+              aria-hidden="true"
+              className="w-full"
+              style={{ aspectRatio: "4 / 3" }}
+            />
           </div>
         </div>
+        <MorphMosaic />
       </section>
     </div>
   );

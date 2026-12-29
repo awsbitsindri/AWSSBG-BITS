@@ -192,7 +192,7 @@ export function GlyphTile({
   );
 }
 
-type MosaicTile = {
+export type MosaicTile = {
   r: number;
   c: number;
   color: string;
@@ -206,7 +206,10 @@ type MosaicConfig = {
   tiles: MosaicTile[];
 };
 
-const MOSAICS: Record<"hero" | "compact" | "grid" | "banner", MosaicConfig> = {
+export const MOSAICS: Record<
+  "hero" | "compact" | "grid" | "banner",
+  MosaicConfig
+> = {
   hero: {
     cols: 4,
     rows: 5,

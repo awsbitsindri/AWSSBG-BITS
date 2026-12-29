@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../components/Footer";
 import Navigation from "../components/Navigation";
+import ScrollBrand from "../components/ScrollBrand";
 import { BRAND, GlyphTile, Mosaic, type GlyphName } from "../components/PixelArt";
 import { DOMAINS } from "../components/domains";
 import TeamCard from "../components/TeamCard";
@@ -191,6 +192,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen font-sans text-ink">
       <Navigation />
+      <ScrollBrand />
 
       <main className="relative z-10 overflow-hidden">
         {/* Hero */}

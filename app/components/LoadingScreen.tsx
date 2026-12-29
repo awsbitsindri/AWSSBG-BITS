@@ -28,8 +28,9 @@ const ACCENTS = [
   BRAND.violet,
 ];
 
-const MORPH_MS = 850;
-const HANDOFF_MS = 180;
+const MORPH_DELAY_MS = 100;
+const MORPH_MS = 1400;
+const HANDOFF_MS = 260;
 
 export default function LoadingScreen() {
   const [visible, setVisible] = useState(true);
@@ -109,8 +110,9 @@ export default function LoadingScreen() {
                 },
               ],
               {
+                delay: MORPH_DELAY_MS,
                 duration: MORPH_MS,
-                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                easing: "cubic-bezier(0.65, 0, 0.35, 1)",
                 fill: "forwards",
               },
             );
@@ -172,7 +174,7 @@ export default function LoadingScreen() {
         }`}
       >
         <div
-          className={`absolute inset-0 bg-paper bg-blueprint transition-opacity duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`absolute inset-0 bg-paper bg-blueprint transition-opacity duration-[1000ms] ease-[cubic-bezier(0.65,0,0.35,1)] ${
             morphing ? "opacity-0" : "opacity-100"
           }`}
         />
@@ -183,7 +185,7 @@ export default function LoadingScreen() {
           }`}
         >
           <div
-            className={`flex items-center justify-between gap-4 px-5 py-5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted transition-opacity duration-[400ms] ease-out sm:px-8 sm:py-6 ${
+            className={`flex items-center justify-between gap-4 px-5 py-5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted transition-opacity duration-[550ms] ease-out sm:px-8 sm:py-6 ${
               morphing ? "opacity-0" : "opacity-100"
             }`}
           >
@@ -201,7 +203,7 @@ export default function LoadingScreen() {
 
           <div className="flex flex-1 flex-col items-center justify-center px-4">
             <div
-              className={`grid grid-cols-4 gap-1.5 transition-[opacity,transform] duration-[450ms] ease-out sm:gap-2 ${
+              className={`grid grid-cols-4 gap-1.5 transition-[opacity,transform] duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-2 ${
                 morphing ? "scale-90 opacity-0" : "scale-100 opacity-100"
               }`}
             >
@@ -219,7 +221,7 @@ export default function LoadingScreen() {
 
             <div
               ref={brandRef}
-              className={`relative z-10 mt-8 flex origin-top-left will-change-transform transition-opacity duration-[180ms] ease-out ${
+              className={`relative z-10 mt-8 flex origin-top-left will-change-transform transition-opacity duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 handoff ? "opacity-0" : "opacity-100"
               }`}
             >
@@ -231,7 +233,7 @@ export default function LoadingScreen() {
             </div>
 
             <div
-              className={`mt-3 transition-opacity duration-[400ms] ease-out ${
+              className={`mt-3 transition-opacity duration-[550ms] ease-out ${
                 morphing ? "opacity-0" : "opacity-100"
               }`}
             >
@@ -242,7 +244,7 @@ export default function LoadingScreen() {
           </div>
 
           <div
-            className={`px-5 pb-6 transition-opacity duration-[400ms] ease-out sm:px-8 sm:pb-8 ${
+            className={`px-5 pb-6 transition-opacity duration-[550ms] ease-out sm:px-8 sm:pb-8 ${
               morphing ? "opacity-0" : "opacity-100"
             }`}
           >
