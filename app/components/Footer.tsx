@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MEETUP_URL } from "./events";
-import LogoMark from "./LogoMark";
+import BrandLockup from "./BrandLockup";
 
 const EXPLORE_LINKS = [
   { label: "About", href: "/about" },
@@ -27,12 +27,13 @@ export default function Footer() {
           <div>
             <Link
               href="/"
-              className="group inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+              data-footer-brand
+              className="group inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
             >
-              <LogoMark className="h-9 w-9 transition-transform duration-200 group-hover:-rotate-3" />
-              <span className="font-mono text-base font-bold tracking-[-0.05em] text-ink sm:text-lg">
-                AWSSBG<span className="text-[#0578ff]">/</span>BITS
-              </span>
+              <BrandLockup
+                slashColor="#0578ff"
+                logoClassName="transition-transform duration-200 group-hover:-rotate-3"
+              />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
               A student-led AWS builder community at BIT Sindri — learning cloud

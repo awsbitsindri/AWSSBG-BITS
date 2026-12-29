@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import LogoMark from "./LogoMark";
+import BrandLockup from "./BrandLockup";
 
 const NAV_LINKS = [
   { label: "About", href: "/about" },
@@ -29,13 +29,11 @@ export default function Navigation() {
         {/* Logo — left corner */}
         <Link
           href="/"
+          data-nav-brand
           onClick={() => setMenuOpen(false)}
-          className="group flex shrink-0 items-center gap-2.5 justify-self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9900] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+          className="group flex shrink-0 items-center justify-self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9900] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         >
-          <LogoMark className="h-9 w-9 transition-transform duration-200 group-hover:-rotate-3" />
-          <span className="font-mono text-[1.45rem] font-bold tracking-[-0.05em] text-ink sm:text-[1.635rem]">
-            AWSSBG<span className="text-[#ff9900]">/</span>BITS
-          </span>
+          <BrandLockup logoClassName="transition-transform duration-200 group-hover:-rotate-3" />
         </Link>
 
         {/* Center nav links */}

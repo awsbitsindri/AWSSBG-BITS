@@ -1,6 +1,7 @@
 import Footer from "./components/Footer";
 import HomeSections from "./components/HomeSections";
 import Navigation from "./components/Navigation";
+import ScrollBrand from "./components/ScrollBrand";
 import { BRAND, Mosaic } from "./components/PixelArt";
 
 const TAGLINE = [
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Navigation />
+      <ScrollBrand />
       <main className="relative z-10">
         <section
           id="top"
