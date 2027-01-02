@@ -71,6 +71,7 @@ function PlatformLink({
   label,
   shortLabel,
   color,
+  compact = false,
   external = true,
   children,
 }: {
@@ -78,15 +79,18 @@ function PlatformLink({
   label: string;
   shortLabel: string;
   color: string;
+  compact?: boolean;
   external?: boolean;
   children: ReactNode;
 }) {
+  const sizeClass = compact ? "h-8 w-8" : "h-10 w-10";
+
   if (!href) {
     return (
       <span
         aria-label={`${label} link coming soon`}
         title={`${label} — coming soon`}
-        className="flex h-10 w-10 cursor-default items-center justify-center text-squid opacity-60"
+        className={`flex ${sizeClass} cursor-default items-center justify-center text-squid opacity-60`}
         style={{ backgroundColor: color }}
       >
         {children}
@@ -101,7 +105,8 @@ function PlatformLink({
       rel={external ? "noreferrer" : undefined}
       aria-label={`${label}${external ? " (opens in a new tab)" : ""}`}
       title={label}
-      className="group/icon relative flex h-10 w-10 items-center justify-center border border-transparent text-squid transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+      draggable={false}
+      className={`group/icon relative flex ${sizeClass} items-center justify-center border border-transparent text-squid transition-all duration-150 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper`}
       style={{ backgroundColor: color }}
     >
       {children}
@@ -114,83 +119,124 @@ function PlatformLink({
 
 export default function TeamCard({
   member,
-  index,
+  compact = false,
 }: {
   member: TeamMember;
-  index: number;
+  compact?: boolean;
 }) {
+  const iconClass = compact ? "h-4 w-4" : "h-[18px] w-[18px]";
+
   return (
-    <article className="group flex flex-col overflow-hidden border border-line bg-surface transition-colors hover:border-ink hover:bg-surface-2">
+    <article className="group flex h-full flex-col overflow-hidden border border-line bg-surface transition-colors hover:border-ink hover:bg-surface-2">
       <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-line bg-surface-2">
         {member.photo ? (
           <Image
             src={member.photo}
             alt={`${member.name} — ${member.role}`}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes={
+              compact
+                ? "(min-width: 1024px) 260px, (min-width: 640px) 50vw, 100vw"
+                : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            }
+            draggable={false}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-blueprint">
+          <div
+            className={`flex h-full w-full flex-col items-center justify-center bg-blueprint ${
+              compact ? "gap-2" : "gap-3"
+            }`}
+          >
             <GlyphTile
               color={member.color}
               glyph={member.glyph}
-              size="lg"
+              size={compact ? "md" : "lg"}
               className="transition-transform duration-200 group-hover:-rotate-3"
             />
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+            <span
+              className={`font-mono font-semibold uppercase tracking-[0.16em] text-muted ${
+                compact ? "text-[9px]" : "text-[10px]"
+              }`}
+            >
               Photo coming soon
             </span>
           </div>
         )}
-        <span className="label-tag absolute left-3 top-3">Core team</span>
+        <span
+          className={`label-tag absolute ${
+            compact
+              ? "left-2 top-2 px-2 py-0.5 text-[9px]"
+              : "left-3 top-3"
+          }`}
+        >
+          Core team
+        </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+      <div className={`flex flex-1 flex-col ${compact ? "p-3" : "p-5"}`}>
+        <p
+          className={`font-mono font-semibold uppercase tracking-[0.14em] text-muted ${
+            compact ? "text-[10px]" : "text-[11px]"
+          }`}
+        >
           {member.role}
         </p>
-        <h3 className="mt-1.5 font-mono text-xl font-semibold leading-tight tracking-[-0.035em]">
+        <h3
+          className={`mt-1.5 font-mono font-semibold leading-tight tracking-[-0.035em] ${
+            compact ? "text-base" : "text-xl"
+          }`}
+        >
           {member.name}
         </h3>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-            Connect
-          </span>
-          <div className="flex items-center gap-2">
+        <div
+          className={`mt-auto flex flex-wrap items-center gap-3 border-t border-line ${
+            compact ? "justify-end pt-3" : "justify-between pt-4"
+          }`}
+        >
+          {!compact && (
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+              Connect
+            </span>
+          )}
+          <div className={`flex items-center ${compact ? "gap-1" : "gap-2"}`}>
             <PlatformLink
               href={member.instagram}
               label="Instagram"
               shortLabel="IG"
               color={BRAND.pink}
+              compact={compact}
             >
-              <InstagramIcon />
+              <InstagramIcon className={iconClass} />
             </PlatformLink>
             <PlatformLink
               href={member.linkedin}
               label="LinkedIn"
               shortLabel="in"
               color={BRAND.blue}
+              compact={compact}
             >
-              <LinkedInIcon />
+              <LinkedInIcon className={iconClass} />
             </PlatformLink>
             <PlatformLink
               href={member.github}
               label="GitHub"
               shortLabel="Git"
               color={BRAND.violet}
+              compact={compact}
             >
-              <GithubIcon />
+              <GithubIcon className={iconClass} />
             </PlatformLink>
             <PlatformLink
               href={member.email ? `mailto:${member.email}` : null}
               label="Email"
               shortLabel="@"
               color={BRAND.orange}
+              compact={compact}
               external={false}
             >
-              <MailIcon />
+              <MailIcon className={iconClass} />
             </PlatformLink>
           </div>
         </div>

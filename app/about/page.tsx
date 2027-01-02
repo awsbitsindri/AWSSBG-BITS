@@ -4,9 +4,8 @@ import Footer from "../components/Footer";
 import Navigation from "../components/Navigation";
 import ScrollBrand from "../components/ScrollBrand";
 import { BRAND, GlyphTile, Mosaic, type GlyphName } from "../components/PixelArt";
-import { DOMAINS } from "../components/domains";
-import TeamCard from "../components/TeamCard";
-import { TEAM_MEMBERS } from "../components/team";
+import DomainList from "../components/DomainList";
+import TeamSphere from "../components/TeamSphere";
 
 export const metadata: Metadata = {
   title: "About",
@@ -409,29 +408,7 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {DOMAINS.map((domain) => (
-                <Link
-                  key={domain.role}
-                  href="/#domain"
-                  className="group flex items-center justify-between gap-4 border border-line bg-surface px-4 py-4 transition-colors hover:border-ink hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-                >
-                  <span className="flex min-w-0 items-center gap-3">
-                    <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center font-mono text-[11px] font-bold text-squid"
-                      style={{ backgroundColor: domain.color }}
-                      aria-hidden="true"
-                    >
-                      {domain.number}
-                    </span>
-                    <span className="truncate font-mono text-sm font-semibold tracking-[-0.02em]">
-                      {domain.role}
-                    </span>
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted transition-colors group-hover:text-ink" />
-                </Link>
-              ))}
-            </div>
+            <DomainList linkHref="/#domain" />
 
             <div className="mt-8">
               <Link href="/#domain" className="link-arrow">
@@ -463,11 +440,7 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {TEAM_MEMBERS.map((member, index) => (
-                <TeamCard key={member.name} member={member} index={index} />
-              ))}
-            </div>
+            <TeamSphere />
 
             <div className="mt-8">
               <Link href="/#team" className="link-arrow">

@@ -1,12 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BRAND, GlyphTile, Mosaic, type GlyphName } from "./PixelArt";
 import { CONTACT_CHANNELS } from "./contact";
-import { DOMAINS } from "./domains";
+import DomainList from "./DomainList";
+import EventsShowcase from "./EventsShowcase";
 import { EVENTS, MEETUP_URL, TOTAL_ATTENDEES } from "./events";
 import MorphMosaic from "./MorphMosaic";
-import TeamCard from "./TeamCard";
-import { TEAM_MEMBERS } from "./team";
+import TeamSphere from "./TeamSphere";
 
 const LOOP_STEPS: {
   number: string;
@@ -85,16 +84,18 @@ function ArrowUpRight({ className = "h-3.5 w-3.5" }: { className?: string }) {
   );
 }
 
+const HOSTED_EVENT_COUNT = EVENTS.filter((event) => event.attendees > 0).length;
+const FLAGSHIP_EVENT_COUNT = EVENTS.length - HOSTED_EVENT_COUNT;
+
 export default function HomeSections() {
   return (
     <div className="relative text-ink">
       {/* 01 — Who we are */}
       <section id="about" className="scroll-mt-16 border-t border-line">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
             <div>
-              <p className="section-kicker">01 / Who we are</p>
-              <div className="mt-5 flex items-start gap-4">
+              <div className="flex items-start gap-4">
                 <GlyphTile color={BRAND.orange} glyph="spark" />
                 <h2 className="font-mono text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
                   Build on AWS.
@@ -181,41 +182,31 @@ export default function HomeSections() {
 
       {/* 02 — Events */}
       <section id="events" className="scroll-mt-16 border-t border-line">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <p className="section-kicker">02 / Events</p>
-              <div className="mt-5 flex items-start gap-4">
+              <div className="flex items-start gap-4">
                 <GlyphTile color={BRAND.lime} glyph="check" />
                 <h2 className="font-mono text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
-                  Four events.
-                  <br />
-                  Real momentum.
+                  Our Events
                 </h2>
               </div>
             </div>
-            <div className="flex max-w-md flex-col items-start gap-4">
-              <p className="text-sm leading-6 text-muted sm:text-base">
-                From our first AWS Introductory Session to the AWS Treasure
-                Trail, these are the four events we have hosted so far — all
-                listed on Meetup.
-              </p>
-              <a
-                href={MEETUP_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-outline"
-              >
-                View Meetup group
-                <ArrowUpRight />
-              </a>
-            </div>
+
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 border-y border-line py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
             <span>
-              <strong className="font-semibold text-ink">04</strong> events
-              hosted
+              <strong className="font-semibold text-ink">
+                {String(HOSTED_EVENT_COUNT).padStart(2, "0")}
+              </strong>{" "}
+              events hosted
+            </span>
+            <span>
+              <strong className="font-semibold text-ink">
+                {String(FLAGSHIP_EVENT_COUNT).padStart(2, "0")}
+              </strong>{" "}
+              flagship event
             </span>
             <span>
               <strong className="font-semibold text-ink">
@@ -232,95 +223,21 @@ export default function HomeSections() {
             </span>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {EVENTS.map((event) => (
-              <a
-                key={event.title}
-                href={event.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View ${event.title} on Meetup (opens in a new tab)`}
-                className="group flex cursor-pointer flex-col border border-line bg-surface transition-colors hover:border-ink hover:bg-surface-2"
-              >
-                <div className="relative aspect-video overflow-hidden border-b border-line bg-line">
-                  <Image
-                    src={event.image}
-                    alt={`${event.title} event poster`}
-                    fill
-                    sizes="(min-width: 1280px) 320px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <span className="label-tag absolute left-3 top-3">
-                    {event.tag}
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-start gap-3">
-                    <GlyphTile
-                      color={event.color}
-                      glyph={event.glyph}
-                      size="sm"
-                      className="transition-transform duration-200 group-hover:-rotate-3"
-                    />
-                    <div className="min-w-0">
-                      <time
-                        dateTime={event.dateTime}
-                        className="block font-mono text-[11px] font-semibold uppercase leading-5 tracking-[0.12em] text-ink"
-                      >
-                        {event.date}
-                      </time>
-                      <p className="font-mono text-[11px] uppercase leading-5 tracking-[0.12em] text-muted">
-                        {event.time} · {event.mode}
-                      </p>
-                    </div>
-                  </div>
-
-                  <h3 className="mt-4 font-mono text-xl font-semibold leading-tight tracking-[-0.035em] transition-colors group-hover:text-[#0578ff]">
-                    {event.title}
-                  </h3>
-                  <p className="mt-2 inline-flex items-center gap-2 text-sm leading-6 text-muted">
-                    <span
-                      className="h-2 w-2 shrink-0"
-                      style={{ backgroundColor: event.color }}
-                      aria-hidden="true"
-                    />
-                    {event.location}
-                  </p>
-
-                  <div className="mt-auto pt-5">
-                    <div className="flex items-center justify-between gap-3 border-t border-line pt-4">
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                        {event.attendees} attendees
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
+          <EventsShowcase />
         </div>
       </section>
 
       {/* 03 — Domains */}
       <section id="domain" className="scroll-mt-16 border-t border-line">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
-              <p className="section-kicker">03 / Domains</p>
-              <div className="mt-5 flex items-start gap-4">
+              <div className="flex items-start gap-4">
                 <GlyphTile color={BRAND.blue} glyph="target" />
                 <h2 className="font-mono text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
-                  Nine domains.
-                  <br />
-                  One builder community.
+                  Our Domains
                 </h2>
               </div>
-              <p className="mt-6 max-w-2xl text-base leading-7 text-muted">
-                Every lead owns a piece of the community. Nine domains turn
-                ideas into workshops, projects, stories, and a crew that ships
-                together.
-              </p>
             </div>
             <Mosaic
               variant="compact"
@@ -328,79 +245,7 @@ export default function HomeSections() {
             />
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
-            {DOMAINS.map((domain) => {
-              const featured = Boolean(domain.featured);
-
-              return (
-                <article
-                  key={domain.role}
-                  className={`group relative flex flex-col border p-6 transition duration-200 hover:-translate-y-1 ${
-                    featured
-                      ? "border-white/25 bg-squid text-white"
-                      : "border-line bg-surface text-ink hover:border-ink"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <GlyphTile
-                      color={domain.color}
-                      glyph={domain.glyph}
-                      glyphColor={domain.glyphColor}
-                      className="transition-transform duration-200 group-hover:-rotate-3"
-                    />
-                    <div className="text-right font-mono">
-                      <span
-                        className={`block text-[10px] font-semibold uppercase tracking-[0.16em] ${
-                          featured ? "text-white/50" : "text-muted"
-                        }`}
-                      >
-                        Domain
-                      </span>
-                      <span className="text-3xl font-semibold leading-none tracking-[-0.05em]">
-                        {domain.number}
-                      </span>
-                    </div>
-                  </div>
-
-                  <p
-                    className={`mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] ${
-                      featured ? "text-sun" : "text-muted"
-                    }`}
-                  >
-                    {domain.tag}
-                  </p>
-                  <h3 className="mt-2 font-mono text-xl font-semibold leading-tight tracking-[-0.035em] sm:text-2xl">
-                    {domain.role}
-                  </h3>
-                  <p
-                    className={`mt-3 flex-1 text-sm leading-6 ${
-                      featured ? "text-white/70" : "text-muted"
-                    }`}
-                  >
-                    {domain.description}
-                  </p>
-
-                  <div
-                    className={`mt-6 flex items-center justify-between gap-3 border-t pt-4 font-mono text-[11px] uppercase tracking-[0.14em] ${
-                      featured
-                        ? "border-white/15 text-white/65"
-                        : "border-line text-muted"
-                    }`}
-                  >
-                    <span>Domain lead</span>
-                    <span className="inline-flex items-center gap-2">
-                      {domain.number} / 09
-                      <span
-                        className="h-2.5 w-2.5"
-                        style={{ backgroundColor: domain.color }}
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <DomainList />
 
           <p className="mt-6 text-sm text-muted">
             Want to lead or help in a domain?{" "}
@@ -414,23 +259,16 @@ export default function HomeSections() {
 
       {/* 04 — Team */}
       <section id="team" className="scroll-mt-16 border-t border-line">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="section-kicker">04 / Team</p>
-              <div className="mt-5 flex items-start gap-4">
+              <div className="flex items-start gap-4">
                 <GlyphTile color={BRAND.pink} glyph="dots" />
                 <h2 className="font-mono text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
-                  The people
-                  <br />
-                  behind the pixels.
+                  Behind the Pixels
                 </h2>
               </div>
-              <p className="mt-6 max-w-2xl text-base leading-7 text-muted">
-                Nine domain leads, one crew. These are the builders who plan
-                the events, run the labs, design the visuals, and keep the
-                community moving.
-              </p>
+              
             </div>
             <Mosaic
               variant="compact"
@@ -438,11 +276,7 @@ export default function HomeSections() {
             />
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {TEAM_MEMBERS.map((member, index) => (
-              <TeamCard key={member.name} member={member} index={index} />
-            ))}
-          </div>
+          <TeamSphere />
 
           <p className="mt-6 text-sm text-muted">
             Want to join the crew?{" "}
@@ -456,11 +290,10 @@ export default function HomeSections() {
 
       {/* 05 — FAQ */}
       <section id="faq" className="scroll-mt-16 border-t border-line">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div>
-              <p className="section-kicker">05 / FAQ</p>
-              <div className="mt-5 flex items-start gap-4">
+              <div className="flex items-start gap-4">
                 <GlyphTile color={BRAND.violet} glyph="spark" />
                 <h2 className="font-mono text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
                   Questions,
@@ -509,11 +342,10 @@ export default function HomeSections() {
 
       {/* 06 — Contact */}
       <section id="contact" className="scroll-mt-16 border-t border-line">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="section-kicker">06 / Contact us</p>
-              <div className="mt-5 flex items-start gap-4">
+              <div className="flex items-start gap-4">
                 <GlyphTile color={BRAND.aqua} glyph="arrow" />
                 <h2 className="font-mono text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl">
                   Say hello.
@@ -528,7 +360,7 @@ export default function HomeSections() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
             {CONTACT_CHANNELS.map((channel) => {
               const content = (
                 <>
@@ -618,15 +450,12 @@ export default function HomeSections() {
         <div
           data-mosaic-banner
           aria-hidden="true"
-          className="w-full"
+          className="pointer-events-none absolute inset-x-0 top-0 w-full"
           style={{ aspectRatio: "12 / 1" }}
         />
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-24">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-sun">
-              07 / Join the community
-            </p>
-            <h2 className="mt-5 max-w-2xl font-mono text-3xl font-semibold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
+            <h2 className="max-w-2xl font-mono text-3xl font-semibold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
               Ready to build
               <br />
               something{" "}

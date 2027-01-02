@@ -39,7 +39,8 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     label: "GitHub",
     description: "Open-source projects, workshop repos, and community code.",
-    value: null,
+    value: "github.com/awsbitsindri",
+    href: "https://github.com/awsbitsindri",
     color: BRAND.lime,
     glyph: "bolt",
   },

@@ -135,6 +135,14 @@ export default function PixelGridHover() {
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch" && event.buttons === 0) return;
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target.closest("[data-pixel-grid-ignore]")
+      ) {
+        releaseCurrent();
+        return;
+      }
       const col = Math.floor(event.clientX / CELL_SIZE);
       const row = Math.floor((event.clientY + window.scrollY) / CELL_SIZE);
       const key = `${row}:${col}`;

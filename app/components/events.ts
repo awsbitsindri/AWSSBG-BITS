@@ -13,12 +13,30 @@ export type CommunityEvent = {
   attendees: number;
   tag: string;
   href: string;
-  image: string;
+  image?: string;
   color: string;
   glyph: GlyphName;
+  featured?: boolean;
+  description?: string;
 };
 
 export const EVENTS: CommunityEvent[] = [
+  {
+    title: "AWS Student Community Day",
+    date: "Coming Soon",
+    dateTime: "",
+    time: "Date to be announced",
+    mode: "In person",
+    location: "BIT Sindri, Dhanbad",
+    attendees: 0,
+    tag: "Flagship Event",
+    href: "/about",
+    color: BRAND.sun,
+    glyph: "spark",
+    featured: true,
+    description:
+      "The flagship event of AWSSBG BITS — a full day of AWS sessions, games, quizes and so much fun.",
+  },
   {
     title: "AWS Treasure Trail",
     date: "Mon, Dec 21, 2026",

@@ -186,3 +186,219 @@ body {
     @apply inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink underline decoration-2 underline-offset-4 transition-colors hover:text-[#0578ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0578ff] focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
   }
 }
+
+.team-sphere {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-sphere-item {
+  min-width: 0;
+}
+
+.team-sphere-hint {
+  display: none;
+  margin-top: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #99a1ac;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.team-sphere-hint kbd {
+  font: inherit;
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .team-sphere {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .team-sphere {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .team-sphere-hint {
+    display: flex;
+  }
+
+  .team-sphere[data-ready="true"] {
+    --team-card-w: clamp(170px, 14vw, 190px);
+
+    position: relative;
+    display: block;
+    height: clamp(820px, 56vw, 880px);
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+  }
+
+  .team-sphere[data-ready="true"]:focus-visible {
+    outline: 2px solid #0578ff;
+    outline-offset: 4px;
+  }
+
+  .team-sphere[data-ready="true"][data-dragging="true"] {
+    cursor: grabbing;
+  }
+
+  .team-sphere[data-ready="true"]::before,
+  .team-sphere[data-ready="true"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 0;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+
+  .team-sphere[data-ready="true"]::before {
+    width: min(84%, 780px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(255, 255, 255, 0.09);
+    background: radial-gradient(
+      circle,
+      rgba(255, 216, 99, 0.055) 0%,
+      rgba(255, 255, 255, 0.015) 42%,
+      rgba(11, 13, 17, 0) 68%
+    );
+  }
+
+  .team-sphere[data-ready="true"]::after {
+    width: min(66%, 620px);
+    height: 44%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(255, 255, 255, 0.045);
+  }
+
+  .team-sphere[data-ready="true"] .team-sphere-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--team-card-w);
+    margin: 0;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  .team-sphere[data-ready="true"] .team-sphere-item:hover,
+  .team-sphere[data-ready="true"] .team-sphere-item:focus-within {
+    z-index: 400 !important;
+  }
+
+  .team-sphere[data-ready="true"] .team-sphere-item a,
+  .team-sphere[data-ready="true"] .team-sphere-item img {
+    -webkit-user-drag: none;
+  }
+}
+
+/* Flagship event showcase */
+@keyframes scd-grid-drift {
+  from {
+    background-position:
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      60px 60px,
+      60px 60px;
+  }
+}
+
+@keyframes scd-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-50%) scale(1.08);
+  }
+}
+
+@keyframes scd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scd-float {
+  0%,
+  100% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(4deg);
+  }
+}
+
+@keyframes scd-ring-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+.scd-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: scd-grid-drift 24s linear infinite;
+}
+
+.scd-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 216, 99, 0.3) 0%,
+    rgba(255, 98, 0, 0.1) 42%,
+    rgba(11, 13, 17, 0) 70%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+  animation: scd-glow-pulse 6s ease-in-out infinite;
+}
+
+.scd-ring {
+  animation: scd-spin 40s linear infinite reverse;
+}
+
+.scd-ring-inner {
+  animation: scd-ring-pulse 5s ease-in-out infinite;
+}
+
+.scd-spin {
+  animation: scd-spin 26s linear infinite;
+}
+
+.scd-float {
+  animation: scd-float 5.5s ease-in-out infinite;
+}

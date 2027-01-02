@@ -3,8 +3,9 @@ import { MEETUP_URL } from "./events";
 import BrandLockup from "./BrandLockup";
 
 const EXPLORE_LINKS = [
-  { label: "About", href: "/about" },
+  { label: "About", href: "/#about" },
   { label: "Events", href: "/#events" },
+  { label: "About SCD", href: "/about" },
   { label: "Domains", href: "/#domain" },
   { label: "Team", href: "/#team" },
   { label: "FAQ", href: "/#faq" },

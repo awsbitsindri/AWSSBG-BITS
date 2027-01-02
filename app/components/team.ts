@@ -19,7 +19,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Shreekant Bharti",
     role: "Team Leader",
-    photo: null,
+    photo: "/team/shreekant-bharti.jpg",
     instagram: null,
     linkedin: null,
     github: null,
@@ -30,7 +30,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Ashish Kumar",
     role: "Events Lead",
-    photo: null,
+    photo: "/team/ashish-kumar.jpg",
     instagram: null,
     linkedin: null,
     github: null,
@@ -41,7 +41,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Vaibhav Gupta",
     role: "Technical Lead",
-    photo: null,
+    photo: "/team/vaibhav-gupta.jpg",
     instagram: null,
     linkedin: null,
     github: null,
@@ -52,7 +52,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Bhaskar Kumar",
     role: "Outreach Lead",
-    photo: null,
+    photo: "/team/bhaskar-kumar.jpg",
     instagram: null,
     linkedin: null,
     github: null,
@@ -63,7 +63,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Sheela",
     role: "Program Lead",
-    photo: null,
+    photo: "/team/sheela-mahato.jpg",
     instagram: null,
     linkedin: null,
     github: null,
@@ -74,7 +74,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Ritu",
     role: "Marketing Lead",
-    photo: null,
+    photo: "/team/ritu-tiwari.jpg",
     instagram: null,
     linkedin: null,
     github: null,
@@ -85,7 +85,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Nikhil",
     role: "Content Lead",
-    photo: null,
+    photo: "/team/nikhil-kumar.jpg",
     instagram: null,
     linkedin: null,
     github: null,
@@ -96,7 +96,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Shresth Kumar",
     role: "Graphic Design Lead",
-    photo: null,
+    photo: "/team/shresth-kumar.jpg",
     instagram: null,
     linkedin: null,
     github: null,
@@ -107,7 +107,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Shivam",
     role: "Video & Creative Lead",
-    photo: null,
+    photo: "/team/shivam-rana.jpg",
     instagram: null,
     linkedin: null,
     github: null,

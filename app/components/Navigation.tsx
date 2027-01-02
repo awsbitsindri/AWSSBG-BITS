@@ -6,8 +6,9 @@ import { useState } from "react";
 import BrandLockup from "./BrandLockup";
 
 const NAV_LINKS = [
-  { label: "About", href: "/about" },
+  { label: "About", href: "/#about" },
   { label: "Events", href: "/#events" },
+  { label: "About SCD", href: "/about" },
   { label: "Domains", href: "/#domain" },
   { label: "Team", href: "/#team" },
   { label: "FAQ", href: "/#faq" },
@@ -37,7 +38,7 @@ export default function Navigation() {
         </Link>
 
         {/* Center nav links */}
-        <ul className="hidden items-center justify-self-center gap-7 lg:flex">
+        <ul className="hidden items-center justify-self-center gap-7 xl:flex">
           {NAV_LINKS.map((link) => {
             const active = link.href === "/about" && pathname === "/about";
 
@@ -54,7 +55,7 @@ export default function Navigation() {
                         }
                       : undefined
                   }
-                  className={`relative text-[1.27rem] font-medium transition-all duration-200 hover:text-[#ff9900] hover:[text-shadow:0_0_18px_rgba(255,153,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9900] focus-visible:ring-offset-4 focus-visible:ring-offset-paper ${
+                  className={`relative whitespace-nowrap text-[1.27rem] font-medium transition-all duration-200 hover:text-[#ff9900] hover:[text-shadow:0_0_18px_rgba(255,153,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9900] focus-visible:ring-offset-4 focus-visible:ring-offset-paper ${
                     active ? "" : "text-muted"
                   }`}
                 >
@@ -99,7 +100,7 @@ export default function Navigation() {
               menuOpen ? "Close navigation menu" : "Open navigation menu"
             }
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-[#ff9900] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9900] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors hover:text-[#ff9900] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9900] xl:hidden"
           >
             <svg
               viewBox="0 0 24 24"
@@ -123,7 +124,7 @@ export default function Navigation() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="pointer-events-auto mx-4 mt-1 bg-paper/90 px-2 pb-4 pt-2 backdrop-blur-md lg:hidden"
+          className="pointer-events-auto mx-4 mt-1 bg-paper/90 px-2 pb-4 pt-2 backdrop-blur-md xl:hidden"
         >
           <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
